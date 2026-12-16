@@ -8,7 +8,9 @@ format:
     slide-number: true
     logo: aiims_bibinagar_logo.png
     css: style.css
-    include-in-header: widgets/common.html
+    include-in-header:
+      - widgets/common.html
+      - widgets/sampling.html
     embed-resources: true
 ---
 
@@ -576,6 +578,88 @@ Select every kth element from the sampling frame.
 :::
 
 ::::
+
+## Sampling machine: draw one sample
+
+{{< include widgets/sampling-draw.md >}}
+
+::: {.notes}
+Click each method in turn. Ask the class to guess the estimate before each click. Every method picks 100 of the 400 households. The convenience sample comes only from the six columns next to the road. Cluster picks whole 5 by 5 blocks. The population is simulated.
+:::
+
+## Repeat the sampling many times
+
+{{< include widgets/sampling-repeat.md >}}
+
+. . .
+
+::: {.callout-important appearance="simple"}
+**Convenience:** very tight, but centred far from the truth (about 52% instead of 30%). A bigger sample will not fix this bias. **Cluster:** centred on the truth, but the widest. **Simple random, stratified, systematic:** centred on 30%.
+:::
+
+::: {.notes}
+Run 200 first, then 1000. Message: a sample can be precise and still wrong (convenience). Bias comes from the method, and sample size does not repair it. Cluster is correct on average but has more spread, so it needs a larger sample (design effect). Stratified is a little tighter than simple random here, because the two areas differ. Systematic has only 4 possible samples, so it shows few bars. Its spread here depends on the one fixed household register, so do not read much into it. Values change slightly each run.
+:::
+
+## Which method? 1 {.smaller}
+
+A diabetes survey in a district. You have a list of all the villages, but **no list of households**. You can visit 30 villages.
+
+- A. Simple random sample of households
+- B. Convenience sample at the village health centre
+- C. Multistage cluster sample: villages first, then households
+- D. Quota sample
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**C.** There is no household list, so you cannot draw households directly. Pick villages at random, then households inside them.
+:::
+
+## Which method? 2 {.smaller}
+
+A patient satisfaction survey. You have last month's OPD register with **4,000 numbered patients**. You need 400.
+
+- A. Snowball sampling
+- B. Systematic sampling: a random start, then every 10th patient
+- C. Purposive sampling
+- D. Cluster sampling
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**B.** A numbered list exists, so every 10th patient is quick and spreads across the month. Check the list has no hidden pattern, for example every 10th entry being a Monday.
+:::
+
+## Which method? 3 {.smaller}
+
+A study of HIV among people who inject drugs. There is **no list**, and people are hard to reach.
+
+- A. Simple random sampling
+- B. Stratified sampling
+- C. Snowball sampling
+- D. Systematic sampling
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**C.** Without a sampling frame, you start with a few contacts and ask them to bring others. The sample may be homogeneous, so say so in the limitations.
+:::
+
+## Which method? 4 {.smaller}
+
+A qualitative study of why mothers stop breastfeeding early. You want mothers from **different backgrounds** who can describe their experience in depth.
+
+- A. Simple random sampling
+- B. Purposive sampling
+- C. Cluster sampling
+- D. Systematic sampling
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**B.** In qualitative research you choose people who can tell you the most, not a random sample. You aim for variety and depth, and you judge adequacy by information power, not by a sample size formula.
+:::
 
 ## Choosing the Right Sampling Technique {.smaller}
 
