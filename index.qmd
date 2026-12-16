@@ -1,0 +1,612 @@
+---
+title: "Sample Size Estimation & Sampling Techniques"
+author: "Dr. Arun Mitra Peddireddy"
+institute: "Department of Community & Family Medicine, AIIMS Bibinagar"
+date: today
+format:
+  revealjs:
+    slide-number: true
+    logo: aiims_bibinagar_logo.png
+    css: style.css
+    include-in-header: widgets/common.html
+    embed-resources: true
+---
+
+## Reviews: which rating do you trust?
+
+![](images/s02_meme.png){fig-alt="Two-panel reaction meme: a rating of 5.0 stars from 19 reviews, and a rating of 4.6 stars from 2,280 reviews." fig-align="center" height="480"}
+
+::: {.notes}
+Opening hook. A rating from few reviews is less trustworthy than one from many.
+:::
+
+## Basic Principles
+
+The [first step]{.important} in conducting research is to identify topics or questions that are to be investigated.
+
+A clearly laid out research question is helpful in identifying what subjects should be studied and what variables are important.
+
+It is also important to consider how data are collected so that they are reliable and help achieve the research goals.
+
+## Population vs Sample
+
+Consider the following three research questions:
+
+1. What is the average BP among the individuals of AIIMS Bibinagar?
+2. Over the last 3 years, what is the average time to book an appointment in our hospital?
+3. Does a new drug reduce the number of deaths in patients with severe heart disease?
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+Identify the target population and the sample in the above cases.
+:::
+
+## Anecdotal Evidence {.smaller}
+
+Consider the following responses to the three research questions:
+
+1. "During the Hypertension drive, we learned that people had high BP, so the average BP must be high."
+2. "I met two patients who waited more than 12 hours to book an appointment, so it must take a very long time to book an appointment in our hospital."
+3. "My friend's dad had a heart attack and died after they gave him a new heart disease drug, so the drug must not work very well."
+
+. . .
+
+::: {.callout-note appearance="simple"}
+Is each conclusion based on data? For example: climate change.
+:::
+
+## It's one storm, in one region, of one country
+
+![](images/s07_snowstorm.png){fig-alt="A snowy street with a snow-covered tree, a brick building, a bus and a traffic light." fig-align="center" height="330"}
+
+In February 2010, some media pundits cited one large snowstorm as valid evidence against global warming.
+
+# Sample Size Estimation {.inverse background-color="#222222"}
+
+Why, When and How?
+
+## Sampling from a Population
+
+All individuals of AIIMS Bibinagar
+
+![](images/s09_population.png){fig-alt="A large circle of blue dots is the population. Five arrows point from it to a small circle of five red dots labelled sample." fig-align="center" height="460"}
+
+## Sampling from a Population
+
+![](images/s10_sample.png){fig-alt="The same diagram, but the sample is drawn only from an inner circle, the population actually sampled, inside the larger population of interest." fig-align="center" height="520"}
+
+## Why Estimate a Sample Size?
+
+- Sample size is an important issue in research.
+- Ethics committees and funding agencies are aware that if a research project is too small, it fails to find what it set out to detect.
+- By producing a false negative result a study may discourage further exploration of the area.
+- If a study is too large it will waste resources that could have been spent on something else.
+
+## Predict: a bigger sample, a smaller error {.smaller}
+
+A survey of 400 people gives a margin of error of about 4.5 points. We want to cut the margin of error **in half**.
+
+**How big must the sample be?**
+
+- A. 600
+- B. 800
+- C. 1,600
+- D. 3,200
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**C. About 1,600: four times the sample.** The error shrinks with the square root of n. The next slide lets you see it.
+:::
+
+::: {.notes}
+Ask for a show of hands for A, B, C, D before you reveal. A common guess is B (800).
+:::
+
+## Sample size and precision: live
+
+{{< include widgets/precision.md >}}
+
+::: {.notes}
+Use the preset buttons: n = 100, 400, 1600. Each step is 4 times the sample and halves the margin. Then slide the prevalence: the margin is widest near 50%. Doubling n only cuts the margin by about 30%.
+:::
+
+## Estimating a Sample Size {.smaller}
+
+
+| Scenario | Sample Size | Min Detectable Difference | Statistical Power |
+|------------------------------------------------------------|--------|--------|--------|
+| Study Scenario 1: Will mHealth interventions improve ART therapy uptake among PLHIV? | ? | Fixed | Fixed |
+| Study Scenario 2: Will dietary supplementation improve macular pigment optical density deposition among albino patients? | Fixed | ? | Fixed |
+| Study Scenario 3: Is there an association between a cardiac marker and diabetes? (a relative risk of 2 is clinically relevant) | Fixed | Fixed | ? |
+
+## Consequences of a Wrong Sample Size {.smaller}
+
+| Wrong Sample Size | Wrong Min Detectable Difference | Wrong Statistical Power |
+|---|---|---|
+| Wasted resources. Too many or too few subjects to answer your research question. | Unrealistic expectation of what the effect size can be. It may be scientifically irrelevant. | Incorrect portrayal of the chance for statistical error or statistical robustness. |
+
+. . .
+
+::: {.callout-important appearance="simple"}
+Your study scenario determines what to calculate. This is also referred to as power and sample size calculation.
+:::
+
+## How to Estimate a Sample Size?
+
+[Translate the research question into a statistical question.]{.important}
+
+- What are the variables of interest?
+- What statistical method would be used to analyse the data after the study is conducted?
+- What additional information is needed to estimate the sample size?
+
+## How it works?
+
+![](images/s15_curves.png){fig-alt="Two bell curves along the effect statistic axis. One is centred on 0 and one on the smallest important value. The critical values mark 2.5% areas in each tail, and the area of the second curve that falls in the non-significant zone is 20%." fig-align="center" height="300"}
+
+- When true value = smallest important value, the Type II error rate (20%) = chance of observing a non-significant value.
+- Solve for the sample size (via the critical value).
+
+## How it works?
+
+![](images/s16_galton.gif){fig-alt="A Galton board: balls fall through rows of pegs and pile up in a bell-shaped curve." fig-align="center" height="520"}
+
+## Factors that must be estimated to calculate sample size
+
+There are [four factors]{.important} that must be known or estimated to calculate sample size:
+
+1. The effect size
+2. The population standard deviation
+3. The power of the experiment
+4. The significance level
+
+::: {.aside}
+Dell et al., 2002
+:::
+
+## The effect size
+
+What do we mean by the *effect size*?
+
+- Simply put, the effect size is the [minimal difference]{.important} between the studied groups that the investigator wishes to detect, or the [difference between estimation and unknown parameter]{.important} that the investigator wants to estimate.
+
+::: {.aside}
+Pourhoseingholi MA et al., 2013
+:::
+
+## Key points about the effect size {.smaller}
+
+- The effect size is [independent]{.important} of the sample size. Only data is used to calculate effect sizes.
+- A [large effect size]{.important} means that a research finding has practical significance, while a [small effect size]{.important} indicates limited practical applications.
+- The practical significance shows that the effect is large enough to be meaningful in the real world.
+- The most common effect sizes are **Cohen's (d)** and **Pearson's (r)**.
+
+::: {.aside}
+Bujang MA, 2021; Bhandari P, 2022
+:::
+
+## Cohen's (d) and Pearson's (r) effect sizes {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Cohen's (d)** measures the size of the difference between two groups.
+
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s}$$
+
+where $\bar{x}_1$ = mean of Group 1, $\bar{x}_2$ = mean of Group 2, $s$ = standard deviation.
+:::
+
+::: {.column width="50%"}
+**Pearson's (r)** measures the strength of the relationship between two variables. It is better to use statistical software to calculate Pearson's r accurately from the raw data.
+
+$$r_{xy} = \frac{n\sum xy - (\sum x)(\sum y)}{\sqrt{[n\sum x^2 - (\sum x)^2][n\sum y^2 - (\sum y)^2]}}$$
+
+where $r_{xy}$ = strength of the correlation between variables x and y, $n$ = sample size, $\sum$ = sum of what follows, $x$ = every x-variable value, $y$ = every y-variable value, $xy$ = the product of each x-variable score times the corresponding y-variable score.
+:::
+
+::::
+
+::: {.aside}
+Bhandari P, 2022
+:::
+
+## How to estimate the effect size {.smaller}
+
+The effect size can be estimated from:
+
+- **Literature review.** It is better to obtain the needed information from recent articles (within 5 years) that used an almost similar design, same treatment and similar patient characteristics.
+- **Historical data or secondary data.** This works if the researcher has access to all data of different groups. It is not always feasible, since a new intervention may not have been assessed yet.
+- **Educated guess or expert opinion.** Researchers and experts can use their experience and knowledge to set an effect size that is scientifically or clinically meaningful.
+
+::: {.aside}
+Bujang MA, 2021
+:::
+
+## The population standard deviation {.smaller}
+
+What do we mean by *standard deviation*?
+
+- The standard deviation (or $\sigma$) is a measure of how dispersed the data is in relation to the mean. In other words, it measures the typical distance between each data point and the mean.
+
+What do we understand by low and high standard deviation?
+
+- Low standard deviation means data are clustered around the mean ($\mu$). High standard deviation means data are more spread out.
+- The standard deviation depends on whether the data is being considered a population of its own, or a sample representing a larger population.
+
+::: {.aside}
+Finding and Using Health Statistics [cited 2023 Aug 23]
+:::
+
+## The power of a study
+
+What do we mean by the *power of a study*?
+
+- The power of a study can be defined as the [pre-study probability that the effect will be detected, and that the test will reject the null hypothesis]{.important}. In other words, if the power is too low, there is little chance of detecting a significant difference.
+- The power is [arbitrarily set to 80% or 90%]{.important}, which means that the study has an 80% or 90% chance of having statistically significant results.
+
+::: {.aside}
+Dell et al., 2002; Jones SR et al., 2003
+:::
+
+## The type I and type II errors {.smaller}
+
+What do we mean by the *type I and type II errors*?
+
+- **Type I error, alpha ($\alpha$):** the rejection of a true null hypothesis. It corresponds to the level of confidence in sample size calculation. [False positive.]{.important}
+- **Type II error, beta ($\beta$):** the failure to reject a false null hypothesis. It corresponds to power, the ability of a statistical test to reject the false null hypothesis. [False negative.]{.important}
+
+|  | Do not reject H~0~ | Reject H~0~ |
+|---|---|---|
+| **H~0~ is true** | Correct decision | Incorrect decision: Type I error ($\alpha$) |
+| **H~0~ is false** | Incorrect decision: Type II error ($\beta$) | Correct decision |
+
+::: {.aside}
+Pourhoseingholi MA et al., 2013; StatisticsHowTo.com [cited 2022 Sep 5]
+:::
+
+## The significance level {.smaller}
+
+What do we mean by the *significance level*?
+
+- The significance level, also known as **alpha ($\alpha$)**, is the [probability that a positive finding is due to chance alone]{.important}. It is a measure of the strength of the evidence that must be present in the sample before rejecting the null hypothesis and concluding that the effect is statistically significant.
+
+What does it mean when the researcher sets a significance level of 0.05 or 0.01 before the experiment?
+
+- It means the investigator wants the chance of mistakenly calling a difference "significant" (when there is no difference) to be no more than 5% or 1%. The significance level is related to power: increasing the significance level (from 5% to 10%) increases power.
+
+::: {.aside}
+Dell et al., 2002
+:::
+
+::: {.notes}
+CHECK: the original slide says "0.05 or 0.01" and then "5% or 10%". I wrote "5% or 1%" so the numbers match. Confirm this is what you want to teach.
+:::
+
+## Predict 1: how many patients?
+
+A trial of a new diabetic drug against placebo. We want to detect a **10 mg/dl** difference in blood sugar. The SD is **25 mg/dl**. Significance level 5%, power 80%, two equal groups.
+
+**How many patients per group?**
+
+- A. 25
+- B. 50
+- C. 100
+- D. 400
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**C. About 99 per group** (198 in total).
+:::
+
+::: {.notes}
+Show of hands first. Do not open the live slide until after the vote on all three questions.
+:::
+
+## Predict 2: the SD doubles
+
+Same trial. The SD turns out to be **50 mg/dl**, not 25. Everything else stays the same.
+
+**What happens to the sample size per group?**
+
+- A. It stays the same
+- B. It doubles (about 200)
+- C. It goes up 4 times (about 400)
+- D. It goes up 8 times (about 800)
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**C. About 393 per group.** Sample size goes with the SD squared. Halving the difference you want to detect has the same effect.
+:::
+
+## Predict 3: more power
+
+Back to SD 25. We raise the power from 80% to **90%**.
+
+**How much does the sample size go up?**
+
+- A. About 10%
+- B. About 33%
+- C. About 100%
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+**B. About 132 per group, up from 99.** Tightening alpha from 5% to 1% costs more: 146 per group.
+:::
+
+## Power, alpha and sample size: live
+
+{{< include widgets/power.md >}}
+
+::: {.notes}
+Start at the defaults: n = 99, difference 10, SD 25, alpha 5%. Power is about 80%. Then: (1) drag n down and watch the curves overlap more, power falls; (2) raise the SD to 50 and press "80% power" to show 393; (3) press "90% power" to show the cost of more power; (4) change alpha to 1%. This checks the three predictions.
+:::
+
+## Steps to follow in sample size determination {.smaller}
+
+| Step | What to do |
+|---|---|
+| 1. Understand the objective of the study | The objective has to be measurable, meaning it can be determined by using statistical analysis. |
+| 2. Select the appropriate statistical analysis | Decide the test that will answer the objective. The formula used to estimate the sample size is the same as the formula for the statistical test. |
+| 3. Calculate or estimate the sample size | Use manual calculation, sample size software, sample size tables from published articles, or acceptable rules of thumb. |
+
+::: {.aside}
+Bujang MA, 2021
+:::
+
+## Steps to follow in sample size determination (continued) {.smaller}
+
+| Step | What to do |
+|---|---|
+| 4. Allow extra during recruitment for non-response | The minimum required sample size is the minimum number of subjects a study must have after recruitment is completed. Recruit beyond it. It is advisable to add 20-30% more. If the chance of non-response is high, increase it to 40-50%. |
+| 5. Write a sample size statement outlining steps 1 to 4 | The statement is usually included in the protocol or manuscript. There are various styles to write it. |
+
+::: {.aside}
+Bujang MA, 2021
+:::
+
+## Free Sample Size Calculators
+
+- OpenEpi: <https://www.openepi.com>
+- PWRSS: <https://pwrss.shinyapps.io/index/>
+- Sample Size Calculator: <https://wnarifin.github.io/index.html>
+- StatCalc: <https://www.cdc.gov/epiinfo/user-guide/statcalc/statcalcintro.html>
+
+## Sample size: estimated or not?
+
+![](images/s28_meme.png){fig-alt="Two-panel meme. A man waves away 'Sample Size NOT Estimated' and approves 'Sample Size Estimated'." fig-align="center" height="500"}
+
+## Is my sample size too small?
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/s29a.jpg){fig-alt="Meme: your sample size is too damn small." fig-align="center"}
+:::
+
+::: {.column width="50%"}
+![](images/s29b.jpg){fig-alt="Meme: what do you mean sample size is too small? I took 30 patients." fig-align="center"}
+:::
+
+::::
+
+## Group Activity: 3 minutes
+
+::: {.callout-tip appearance="simple"}
+Suppose that a researcher wants to study the effect of a new diabetic drug against placebo. He thinks that if this drug, in comparison, decreases the blood sugar by 10 mg/dl, it is considered clinically significant. Suppose that the SD in previous studies was 25 mg/dl, and the researcher selected the significance level at 5% and the power for the study at 80%. The researcher also thinks that the two-tailed unpaired test is the statistically suitable test in this condition.
+
+**Estimate the sample size.**
+:::
+
+## Group Activity: 10 minutes
+
+::: {.callout-tip appearance="simple"}
+1. Estimate the sample size for studying low birth weight as a risk factor for caesarean section.
+2. Estimate the sample size to study the effect of restricted salt intake on systolic blood pressure.
+:::
+
+## Additional Resources
+
+![](images/s32_resources.png){fig-alt="WHO IRIS record page for 'Sample size determination in health studies: a practical manual' by S. K. Lwanga and S. Lemeshow." fig-align="center" height="500"}
+
+# Sampling Techniques {.inverse background-color="#222222"}
+
+## When someone asks you...
+
+[What was your sampling technique?]{.important}
+
+![](images/s34_technique.gif){fig-alt="Animated reaction image." fig-align="center" height="440"}
+
+## Representativeness of the Sample
+
+![](images/s35_representative.png){fig-alt="Two circles: Population and Sample. An arrow labelled Sampling Method goes from Population to Sample. An arrow labelled Inference goes from Sample back to Population." fig-align="center" height="440"}
+
+## Key Terminologies {.smaller}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- **Population:** the entire group that is the subject of study
+- **Sample:** a subset of the population used to represent the whole
+- **Sampling frame:** list of all elements in the population from which the sample is drawn
+- **Sampling unit:** each element considered for selection in the sampling process
+:::
+
+::: {.column width="45%"}
+![](images/s36_terms.png){fig-alt="Diagram of the key terms in sampling."}
+:::
+
+::::
+
+## Types of Sampling Methods
+
+![](images/s37_types.png){fig-alt="Diagram of the types of sampling methods." fig-align="center" height="500"}
+
+## Probability and non-probability sampling {.smaller}
+
+| Probability sampling | Non-probability sampling |
+|---|---|
+| Samples taken from a larger population are chosen based on probability theory. | The researcher chooses samples based on subjective judgment, preferably random selection. |
+| Also known as random sampling methods. | Also called non-random sampling methods. |
+| Used for research which is conclusive. | Used for research which is exploratory. |
+| Take a long time to get the data. | Easy ways to collect the data quickly. |
+| There is an underlying hypothesis before the study starts. The objective is to validate it. | The hypothesis is derived later, by conducting the research study. |
+
+## Simple Random Sampling
+
+:::: {.columns}
+
+::: {.column width="50%"}
+Every element has an equal chance of selection.
+
+- **Advantage:** highly representative if all subjects participate
+- **Disadvantage:** difficult to implement for large populations
+:::
+
+::: {.column width="50%"}
+![](images/s39_srs.png){fig-alt="Diagram of simple random sampling."}
+:::
+
+::::
+
+## Stratified Sampling {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Population divided into subgroups (strata) based on shared attributes
+- Samples are drawn from each stratum
+- **Advantage:** ensures representation of all subgroups
+- **Disadvantage:** requires knowledge of the proportion of each stratum in the population
+:::
+
+::: {.column width="50%"}
+![](images/s40_stratified.png){fig-alt="Diagram of stratified sampling." height="380"}
+:::
+
+::::
+
+## Systematic Sampling
+
+:::: {.columns}
+
+::: {.column width="50%"}
+Select every kth element from the sampling frame.
+
+- **Advantage:** simple to implement and evenly covers the population
+- **Disadvantage:** risk of bias if there is a hidden periodicity in the list
+:::
+
+::: {.column width="50%"}
+![](images/s41_systematic.png){fig-alt="Diagram of systematic sampling."}
+:::
+
+::::
+
+## Clustered Sampling {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Population divided into clusters, usually based on geographic areas
+- Randomly select clusters, then sample all units within the selected clusters
+- **Advantage:** cost-effective for geographically dispersed populations
+- **Disadvantage:** higher sampling error
+:::
+
+::: {.column width="50%"}
+![](images/s42_cluster.png){fig-alt="Diagram of cluster sampling."}
+:::
+
+::::
+
+## Cluster Sampling
+
+![](images/s43_multistage1.png){fig-alt="Nine clusters of dots. Clusters 3, 4 and 8 are selected, and every member of each selected cluster is sampled." fig-align="center" height="500"}
+
+## Multistage Sampling
+
+![](images/s44_multistage2.png){fig-alt="The same nine clusters. Clusters 3, 4 and 8 are selected, and only some members within each selected cluster are sampled." fig-align="center" height="500"}
+
+## Non-probability Sampling Methods (1) {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Convenience sampling**
+
+- Samples are selected based on availability and ease of access
+- **Advantage:** quick, inexpensive and easy
+- **Disadvantage:** high risk of sampling bias
+:::
+
+::: {.column width="50%"}
+**Purposive sampling**
+
+- Samples are selected based on the researcher's judgment
+- **Advantage:** useful for pilot studies and qualitative research
+- **Disadvantage:** prone to investigator bias
+:::
+
+::::
+
+## Non-probability Sampling Methods (2) {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Snowball sampling**
+
+- Initial subjects recruit additional subjects from their networks
+- **Advantage:** useful for hard-to-reach populations
+- **Disadvantage:** samples might be homogeneous and not representative
+:::
+
+::: {.column width="50%"}
+**Quota sampling**
+
+- Non-random sampling where the population is divided into subgroups
+- A fixed quota of participants is selected from each subgroup
+- **Advantage:** ensures representation of desired characteristics
+- **Disadvantage:** risk of selection bias within each quota
+:::
+
+::::
+
+## Choosing the Right Sampling Technique {.smaller}
+
+Factors to consider:
+
+- Research objectives
+- Population characteristics
+- Sampling frame availability
+- Resource constraints (time, budget)
+- Desired level of accuracy and precision
+- Type of data analysis planned
+
+. . .
+
+::: {.callout-important appearance="simple"}
+The choice of sampling technique can significantly impact the validity and generalizability of your research findings.
+:::
+
+## References {.smaller}
+
+These are as cited on the original slides. Full details are not yet checked. [CITE: complete each entry]
+
+- Bhandari P, 2022.
+- Bujang MA, 2021.
+- Dell et al., 2002.
+- Finding and Using Health Statistics [cited 2023 Aug 23].
+- Jones SR et al., 2003.
+- Lwanga SK, Lemeshow S. Sample size determination in health studies: a practical manual. Geneva: World Health Organization.
+- Pourhoseingholi MA et al., 2013.
+- StatisticsHowTo.com [cited 2022 Sep 5].
+
+## Questions?
+
+## Thank you
